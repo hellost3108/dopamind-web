@@ -8,7 +8,7 @@ import "./policy.css";
  * Các trang chính sách và hỗ trợ phục vụ thông báo website thương mại điện tử
  * bán hàng với Bộ Công Thương. Nội dung viết trong mã nguồn (không lấy từ CMS)
  * để luôn đầy đủ và khớp với cách website thực sự vận hành: đặt hàng không cần
- * tài khoản, phí giao hàng cố định 30.000đ, tra cứu đơn bằng mã đơn + số điện
+ * tài khoản, tra cứu đơn bằng mã đơn + số điện
  * thoại. Phần thanh toán viết ở mức chung (phương thức hiển thị tại bước Thanh
  * toán) vì cách thanh toán chưa chốt.
  */
@@ -34,7 +34,6 @@ type Policy = {
 };
 
 const UPDATED = "Cập nhật: 10/12/2026";
-const SHIPPING_FEE_TEXT = "30.000đ";
 
 const Seller = () => (
   <>
@@ -238,8 +237,7 @@ const POLICIES: Record<PolicyKey, Policy> = {
           <p>
             Chính sách áp dụng cho mọi đơn hàng đặt trên website {COMPANY.website} do <Seller /> bán. Giá sản phẩm hiển thị
             trên website là giá bán lẻ bằng Việt Nam đồng (VNĐ), đã bao gồm thuế giá trị gia tăng (VAT). Tổng thanh toán
-            gồm giá trị sản phẩm và phí giao hàng {SHIPPING_FEE_TEXT}/đơn, được hiển thị rõ trước khi khách hàng bấm đặt
-            hàng.
+            gồm giá trị sản phẩm và phí giao hàng (nếu có), được hiển thị rõ trước khi khách hàng bấm đặt hàng.
           </p>
         ),
       },
@@ -348,8 +346,7 @@ const POLICIES: Record<PolicyKey, Policy> = {
         heading: "3. Chi phí vận chuyển",
         body: (
           <p>
-            Phí giao hàng tiêu chuẩn là <strong>{SHIPPING_FEE_TEXT}/đơn hàng</strong>, áp dụng trên toàn quốc. Phí giao hàng
-            luôn được hiển thị rõ ở bước Thanh toán và trong tóm tắt đơn hàng trước khi khách hàng bấm đặt hàng. Nếu chính
+            Phí giao hàng (nếu có) luôn được hiển thị rõ ở bước Thanh toán và trong tóm tắt đơn hàng trước khi khách hàng bấm đặt hàng. Nếu chính
             sách phí thay đổi, chúng tôi sẽ cập nhật trên trang này và hiển thị trước khi khách hàng xác nhận đơn.
           </p>
         ),
@@ -561,8 +558,8 @@ const POLICIES: Record<PolicyKey, Policy> = {
         body: (
           <p>
             Bạn có thể đặt hàng không cần tài khoản: điền họ tên, số điện thoại, email, địa chỉ nhận hàng và ghi chú nếu có.
-            Nếu đã <Link href="/tai-khoan">đăng nhập</Link>, bạn chọn nhanh địa chỉ đã lưu trong sổ địa chỉ. Phí giao hàng{" "}
-            {SHIPPING_FEE_TEXT}/đơn được hiển thị trong tóm tắt đơn hàng.
+            Nếu đã <Link href="/tai-khoan">đăng nhập</Link>, bạn chọn nhanh địa chỉ đã lưu trong sổ địa chỉ. Phí giao hàng (nếu
+            có) được hiển thị trong tóm tắt đơn hàng.
           </p>
         ),
       },
@@ -777,10 +774,10 @@ const POLICIES: Record<PolicyKey, Policy> = {
         ),
       },
       {
-        heading: "Phí giao hàng là bao nhiêu và bao lâu tôi nhận được hàng?",
+        heading: "Phí giao hàng và thời gian nhận hàng thế nào?",
         body: (
           <p>
-            Phí giao hàng {SHIPPING_FEE_TEXT}/đơn trên toàn quốc. Nội thành TP. Hồ Chí Minh dự kiến 1–2 ngày làm việc, các
+            Phí giao hàng (nếu có) được hiển thị trong tóm tắt đơn trước khi bạn đặt hàng. Nội thành TP. Hồ Chí Minh dự kiến 1–2 ngày làm việc, các
             tỉnh thành khác 3–5 ngày làm việc. Xem <Link href="/ho-tro/chinh-sach-giao-hang">Chính sách vận chuyển</Link>.
           </p>
         ),
