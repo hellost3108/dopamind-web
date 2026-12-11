@@ -1,3 +1,4 @@
+import { POLICY_LINKS } from "@/lib/company";
 import { MOODS } from "@/lib/moods";
 import type { NavLink } from "@/lib/navigation";
 
@@ -28,7 +29,7 @@ export const FOOTER_GROUPS: FooterLinkGroup[] = [
     titleVi: "VỀ DOPAMIND MASK STORY",
     links: [
       { labelVi: "Câu chuyện Dopamind Mask Story", href: "/cau-chuyen-dopamind" },
-      { labelVi: "Mind × Skin", href: "/mind-skin" },
+      { labelVi: "Mind × Skin", href: "/cau-chuyen-dopamind" },
       { labelVi: "Nghi thức 15 phút", href: "/#nghi-thuc-15-phut" },
       { labelVi: "Nhật ký", href: "/nhat-ky" },
     ],
@@ -40,7 +41,8 @@ export const FOOTER_GROUPS: FooterLinkGroup[] = [
       { labelVi: "Chính sách giao hàng", href: "/ho-tro/chinh-sach-giao-hang" },
       { labelVi: "Đổi trả", href: "/ho-tro/doi-tra" },
       { labelVi: "Liên hệ", href: "/ho-tro/lien-he" },
-      { labelVi: "Theo dõi đơn hàng", href: "/ho-tro/theo-doi-don-hang" },
+      { labelVi: "Hướng dẫn mua hàng", href: "/huong-dan-mua-hang" },
+      { labelVi: "Theo dõi đơn hàng", href: "/tra-cuu-don-hang" },
     ],
   },
   {
@@ -64,7 +66,8 @@ export const SOCIAL_LINKS: NavLink[] = [
   { labelVi: "Spotify", href: "#" },
 ];
 
-export const LEGAL_LINKS: NavLink[] = [
-  { labelVi: "CHÍNH SÁCH BẢO MẬT", href: "/chinh-sach-bao-mat" },
-  { labelVi: "ĐIỀU KHOẢN SỬ DỤNG", href: "/dieu-khoan-su-dung" },
-];
+/** Đủ 6 trang chính sách bắt buộc (Bộ Công Thương) — nguồn: src/lib/company.ts. */
+export const LEGAL_LINKS: NavLink[] = POLICY_LINKS.map((link) => ({
+  labelVi: link.label,
+  href: link.href,
+}));

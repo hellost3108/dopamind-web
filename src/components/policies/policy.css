@@ -1,0 +1,69 @@
+/* Kiểu chữ cho nội dung các trang chính sách (PolicyPage). */
+.policy-body {
+  color: color-mix(in srgb, var(--color-charcoal) 78%, transparent);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.policy-body > section + section {
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-charcoal) 10%, transparent);
+}
+.policy-body h2 {
+  margin-bottom: 1rem;
+  color: var(--color-charcoal);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.policy-body h3 {
+  margin: 1.25rem 0 0.5rem;
+  color: var(--color-charcoal);
+  font-size: 15px;
+  font-weight: 600;
+}
+.policy-body p + p,
+.policy-body p + ul,
+.policy-body ul + p,
+.policy-body ul + div,
+.policy-body p + div,
+.policy-body div + p {
+  margin-top: 0.875rem;
+}
+.policy-body ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.policy-body li::marker {
+  color: var(--color-purple);
+}
+.policy-body a,
+.policy-callout a {
+  color: var(--color-charcoal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-purple);
+}
+.policy-body a:hover,
+.policy-callout a:hover {
+  color: var(--color-purple);
+}
+.policy-body strong {
+  color: var(--color-charcoal);
+  font-weight: 600;
+}
+.policy-callout {
+  border: 1px solid color-mix(in srgb, var(--color-purple) 30%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-lavender) 25%, white);
+  padding: 1.125rem 1.25rem;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.policy-body .policy-callout {
+  margin-top: 0.875rem;
+}

@@ -1,6 +1,7 @@
 import {SiteImage as Image} from "@/components/media/SiteImage";
 import Link from "next/link";
 import { FOOTER_GROUPS, LEGAL_LINKS } from "@/lib/footer";
+import { COMPANY } from "@/lib/company";
 import { getSection } from "@/lib/cms/server";
 import { itemStr, list, str } from "@/lib/cms/fields";
 import { FormattedText } from "@/components/content/FormattedText";
@@ -14,9 +15,9 @@ const GROUP_LINK =
  * Desktop/tablet render every group open, always visible. Mobile swaps to
  * native <details>/<summary> accordions — zero JS, fully accessible, no
  * hydration cost — per CLAUDE.md > FOOTER ("mobile accordion or stacked
- * groups"). Only real, already-verified DOPAMIND brand copy appears here;
- * no business registration/address is invented — see CLAUDE.md > FOOTER
- * ("Do not invent registration information.").
+ * groups"). The legal block (company name, tax code, address, contact) comes
+ * from src/lib/company.ts — required for the Bộ Công Thương website
+ * notification — and is hardcoded so CMS data can never hide it.
  */
 export async function Footer() {
   const year = new Date().getFullYear();
@@ -119,16 +120,56 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-charcoal/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 border-t border-charcoal/10 pt-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-charcoal/70">{COMPANY.legalName}</p>
+          <dl className="mt-4 grid gap-x-10 gap-y-2.5 text-xs leading-relaxed text-charcoal/60 sm:grid-cols-2 lg:grid-cols-[auto_auto_auto] lg:justify-start">
+            <div>
+              <dt className="inline text-charcoal/40">Mã số thuế: </dt>
+              <dd className="inline">{COMPANY.taxCode}</dd>
+            </div>
+            <div className="sm:col-span-1 lg:col-span-2">
+              <dt className="inline text-charcoal/40">Cấp bởi: </dt>
+              <dd className="inline">
+                {COMPANY.registration.issuedBy} · {COMPANY.registration.issueNote}
+              </dd>
+            </div>
+            <div className="sm:col-span-2 lg:col-span-3">
+              <dt className="inline text-charcoal/40">Địa chỉ: </dt>
+              <dd className="inline">{COMPANY.address}</dd>
+            </div>
+            <div>
+              <dt className="inline text-charcoal/40">Điện thoại: </dt>
+              <dd className="inline">
+                <a href={COMPANY.phoneHref} className="hover:text-charcoal">
+                  {COMPANY.phoneDisplay}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="inline text-charcoal/40">Email: </dt>
+              <dd className="inline">
+                <a href={`mailto:${COMPANY.email}`} className="break-all hover:text-charcoal">
+                  {COMPANY.email}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="inline text-charcoal/40">Giờ làm việc: </dt>
+              <dd className="inline">{COMPANY.hours}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-4 border-t border-charcoal/10 pt-6 lg:flex-row lg:items-start lg:justify-between">
           <p className="text-xs text-charcoal/45">
             © {year} <FormattedText value={str(content, "copyright")} />
           </p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {LEGAL_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-[11px] font-medium tracking-[0.1em] text-charcoal/50 underline underline-offset-4 transition-colors hover:text-charcoal"
+                  className="text-xs text-charcoal/55 underline underline-offset-4 transition-colors hover:text-charcoal"
                 >
                   {link.labelVi}
                 </Link>
